@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍅 Pomodoro Timer</title>
+  <meta name="description" content="シンプルで美しいポモドーロタイマー。集中と休憩のサイクルで生産性を高めましょう。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>" />
+</head>
+<body data-mode="focus">
+  <div class="app">
+    <header class="header">
+      <h1 class="title">🍅 Pomodoro</h1>
+      <button id="settingsToggle" class="icon-btn" aria-label="設定">⚙️</button>
+    </header>
+
+    <nav class="modes" role="tablist">
+      <button class="mode-btn active" data-mode="focus" role="tab">集中</button>
+      <button class="mode-btn" data-mode="short" role="tab">小休憩</button>
+      <button class="mode-btn" data-mode="long" role="tab">長休憩</button>
+    </nav>
+
+    <main class="timer-wrap">
+      <div class="ring">
+        <svg viewBox="0 0 240 240" class="ring-svg">
+          <circle class="ring-bg" cx="120" cy="120" r="110" />
+          <circle id="progress" class="ring-progress" cx="120" cy="120" r="110" />
+        </svg>
+        <div class="time-display">
+          <span id="time">25:00</span>
+          <span id="label" class="time-label">集中する時間</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startPause" class="btn btn-primary">スタート</button>
+        <button id="reset" class="btn btn-ghost" aria-label="リセット">↺</button>
+      </div>
+
+      <p class="session-info">完了したポモドーロ: <span id="count">0</span></p>
+    </main>
+
+    <section id="settings" class="settings" hidden>
+      <h2>設定（分）</h2>
+      <label>集中 <input type="number" id="focusMin" min="1" max="90" value="25" /></label>
+      <label>小休憩 <input type="number" id="shortMin" min="1" max="60" value="5" /></label>
+      <label>長休憩 <input type="number" id="longMin" min="1" max="60" value="15" /></label>
+      <label class="checkbox"><input type="checkbox" id="autoStart" /> 自動で次を開始</label>
+      <label class="checkbox"><input type="checkbox" id="soundOn" checked /> 終了音を鳴らす</label>
+    </section>
+
+    <footer class="footer">Made with Hermes · GitHub Pages</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
